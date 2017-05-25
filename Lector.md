@@ -15,3 +15,7 @@ El ordenador debe abrir el script **Alumn-ID/lector/fichaje.py** y quedarse en e
 El script se quedará a la espera hasta detectar una tarjeta. Actualmente sólo reconoce **tarjetas bancarias contactless**.
 También puede detectar **DNI 3.0**, pero no es capaz de procesar o leer el contenido, así que se descarta la tarjeta.
 Las demás tarjetas se ignoran y se detectarán como erróneas o inválidas.
+
+Una vez detectada una tarjeta bancaria, se obtiene el **UID** de la tarjeta, se hacen consultas de archivo y se reconoce el número de la tarjeta, del cual se extraen los primeros y los últimos 4 dígitos (8 en total).
+
+Teniendo todos los datos necesarios, se genera un hash SHA1 único, utilizando el UID de la tarjeta y el número de la tarjeta, y se envía a la función que comprueba y valida los hashes.
