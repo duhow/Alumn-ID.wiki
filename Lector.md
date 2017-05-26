@@ -19,3 +19,7 @@ Las demás tarjetas se ignoran y se detectarán como erróneas o inválidas.
 Una vez detectada una tarjeta bancaria, se obtiene el **UID** de la tarjeta, se hacen consultas de archivo y se reconoce el número de la tarjeta, del cual se extraen los primeros y los últimos 4 dígitos (8 en total).
 
 Teniendo todos los datos necesarios, se genera un hash SHA1 único, utilizando el UID de la tarjeta y el número de la tarjeta, y se envía a la función que comprueba y valida los hashes.
+
+La función **check_user** tiene la URL HTTP a la cual llamará, para solicitar la validación de datos en el servidor con LDAP. Deberá apuntar hacia el script **Alumn-ID/lector/login.php** . Al enviar el hash de la tarjeta, devuelve estado y nombre del usuario validado, a la vez que hace la inserción en la DB, indicando que la persona ha fichado.
+
+En función del resultado de la validación de la tarjeta, el lector recibirá el comando para cambiar el color de LED y emitir pitidos sonoros, indicando error o éxito. Se estima un tiempo de 0.2s de lectura de tarjeta y 0.5 - 2 segundos para validar la sesión / tarjeta con éxito.
