@@ -15,7 +15,7 @@ No ofrece ningún tipo de protección frente a copias o lecturas.
 ## NFC
 El estándar que se está volviendo muy popular en muchos ámbitos, existe desde 2006 pero ha sido en los últimos años cuando se está incorporando en muchos sitios, desde tarjetas de identificación o de empleado, tarjetas bancarias, pegatinas para anuncios o **smartposters** de información, y muchos otros usos.
 Dentro de la frecuencia NFC, existen distintos tipos de *tecnología*, que ofrecen distintas funciones, compatibilidades, etc.
-Los más comunes suelen ser **Mifare y NTAG**.
+Los más comunes suelen ser **Mifare y NTAG**. Exponemos los distintos ejemplos de tecnologías NFC que hay disponibles.
 
 ### Mifare
 Las tarjetas Mifare tienen a su vez distintos tipos, pero en general todas ellas destacan por la seguridad que ofrecen.
@@ -43,7 +43,9 @@ AABBCCDDEEFF
 
 Se pueden poner **2 claves independientes** por cada bloque, y asignar permisos para cada clave, pudiendo hacer que la clave A sea sólo para lectura, y la clave B para escritura.
 
-También existen otros tipos de tarjetas **Mifare**, como la **Classic 4k**, **Ultralight** (64 bytes) o las **DESFire**, que incluyen la posibilidad de cifrar los mensajes con AES, para dificultar el espionaje o clonación.
+Desafortunadamente, Mifare Classic se ha clasificado como una _tarjeta insegura_, ya que existen vulnerabilidades para descubrir las claves, y poder acceder al contenido de la tarjeta.
+
+También existen otros tipos de tarjetas **Mifare**, como la **Classic 4k**, **Ultralight** (64 bytes) o las nuevas **DESFire**, que incluyen la posibilidad de cifrar los mensajes con AES, para dificultar el espionaje o clonación.
 
 ### NTAG
 Este formato es el más extendido para etiquetas de información, URLs, posters y demás. Es compatible con la gran mayoría de lectores y dispositivos.
@@ -53,6 +55,18 @@ Los principales a destacar son los **NTAG 213**, con 144 bytes de memoria, y los
 A diferencia de la serie 20X, los 21X incluyen la posibilidad de proteger el contenido con una **contraseña para escritura**, de forma que para poder hacer cambios en la tarjeta, es necesario conocer la contraseña.
 También incluyen un **contador** por cada vez que se lee el contenido de la tarjeta, que irá incrementando.
 Y por último, la función de **UID Ascii Mirroring**, en la que se copia el UID de la tarjeta / pegatina en el mensaje, por ejemplo para generar una URL automáticamente incluyendo el propio UID de la tarjeta.
+
+### DNI 3.0
+El nuevo **Documento Nacional de Identidad** Español, incluye tecnología NFC, para que los ciudadanos puedan utilizar su documento para realizar gestiones administrativas, consulta de información o incluso firma digital. Se basa en el estándar de la **Organización de Aviación Civil Internacional** (OACI), por lo que se podría validar también con pasaportes y documentos de otros países.
+La tarjeta es única, personal e intransferible, además de que cada persona ya tiene la suya, por lo que no hay más costes por material.
+Por otra parte, hay varios _inconvenientes_ para poder utilizarla en el proyecto:
+
+- No todas las personas disponen de este modelo 3.0, además de que tampoco se ha obligado a renovarse el documento, por lo que pueden pasar unos años hasta que todo el mundo lo tenga ya.
+- El acceso a la información está **limitado**, y se requiere una de las dos claves impresas físicamente:
+  - El número CAN, de 6 dígitos.
+  - La zona MRZ, impresa en la parte trasera del documento.
+- Estas claves deberían obtenerse a través de otros medios, OCR o escrito a través de un teclado, cosa que ralentiza el acceso al contenido.
+- Existe muy poca documentación que explique los métodos de acceso y validación a través de NFC / APDU.
 
 ## Comparación de tipos
 
