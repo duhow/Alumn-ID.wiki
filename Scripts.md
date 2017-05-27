@@ -17,7 +17,7 @@ El archivo `.ldif` lo podremos importar a través del comando `ldapadd` o usando
 # Matriculación de usuarios
 Si hemos configurado el **Moodle** correctamente para la validación de usuarios a través de LDAP, ejecutamos el script ubicado en **scripts/alumnos-populate.php**. Esto recorrerá el XML del SAGA, cargará los grupos que hay definidos y los consultará en LDAP, buscando todos los usuarios registrados.
 
-Una vez hecho, por cada ID de usuario único, se creará en Moodle, asociando **LDAP uidNumber** con **Moodle idnumber**, siempre y cuando el usuario exista en LDAP.
+Una vez hecho, por cada ID de usuario único, se creará en Moodle, asociando **LDAP uidNumber** con **Moodle idnumber**, siempre y cuando el usuario exista en LDAP. La contraseña se guardará en LDAP.
 (Puede ser que el ID esté insertado en el grupo, pero que aún no se haya creado el usuario, o bien se haya eliminado)
 
 # Cursos de Moodle
@@ -28,3 +28,5 @@ El script **scripts/cursos-populate.php** cargará el XML de SAGA, y hará las s
   - Se realiza una asociación de _crédito_ con _módulo_ y su correspondiente **curso de Moodle**.
   - Se cargan todos los alumnos, los profesores y los cursos.
   - Si no hay cursos disponibles creados, salta al siguiente grupo.
+  - Se crea el grupo clase en cada curso / módulo.
+  - Se matriculan a los alumnos en cada curso, en su respectivo grupo.
