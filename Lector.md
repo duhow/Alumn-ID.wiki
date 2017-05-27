@@ -10,6 +10,7 @@ Se requiere el siguiente software:
 - **Python** 2.7
 - **nfcpy** 0.13
 
+## Funcionamiento
 El ordenador debe abrir el script **Alumn-ID/lector/fichaje.py** y quedarse en ejecución contínua. En caso de que el script falle por algún error de desconexión, o reinicio del dispositivo, se debería volver a llamar con un script en bucle, para asegurar su funcionamiento.
 
 El script se quedará a la espera hasta detectar una tarjeta. Actualmente sólo reconoce **tarjetas bancarias contactless**.
@@ -23,3 +24,8 @@ Teniendo todos los datos necesarios, se genera un hash SHA1 único, utilizando e
 La función **check_user** tiene la URL HTTP a la cual llamará, para solicitar la validación de datos en el servidor con LDAP. Deberá apuntar hacia el script **Alumn-ID/lector/login.php** . Al enviar el hash de la tarjeta, devuelve estado y nombre del usuario validado, a la vez que hace la inserción en la DB, indicando que la persona ha fichado.
 
 En función del resultado de la validación de la tarjeta, el lector recibirá el comando para cambiar el color de LED y emitir pitidos sonoros, indicando error o éxito. Se estima un tiempo de 0.2s de lectura de tarjeta y 0.5 - 2 segundos para validar la sesión / tarjeta con éxito.
+
+## Errores
+Hay algunos errores de uso que pueden interrumpir o ralentizar el funcionamiento adecuado del sistema.
+
+- Si el usuario pasa la tarjeta por el lector, y la retira demasiado deprisa, el lector se quedará congelado debido a la interrupcción de la lectura, y el script se cerrará. Por este motivo, es importante asegurarse de que el script se ejecute de forma contínua.
