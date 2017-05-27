@@ -16,3 +16,28 @@ No ofrece ningún tipo de protección frente a copias o lecturas.
 El estándar que se está volviendo muy popular en muchos ámbitos, existe desde 2006 pero ha sido en los últimos años cuando se está incorporando en muchos sitios, desde tarjetas de identificación o de empleado, tarjetas bancarias, pegatinas para anuncios o **smartposters** de información, y muchos otros usos.
 Dentro de la frecuencia NFC, existen distintos tipos de *tecnología*, que ofrecen distintas funciones, compatibilidades, etc.
 Los más comunes suelen ser **Mifare y NTAG**.
+
+### Mifare
+Las tarjetas Mifare tienen a su vez distintos tipos, pero en general todas ellas destacan por la seguridad que ofrecen.
+Las comunes son las **Mifare Classic 1k**, que ofrecen un 1KB de datos (716 bytes), divididos en:
+
+- 16 sectores
+- 4 bloques por cada sector
+- 16 bytes por bloque
+
+El último bloque se reserva para guardar las **claves de acceso**, que permiten el acceso al contenido de ese bloque. Hay unas cuantas claves genéricas que se utilizan por defecto para tarjetas en blanco, de forma que se pueda leer el contenido, que entre otras son:
+
+```
+000000000000
+FFFFFFFFFFFF
+A0B0C0D0E0F0
+A1B1C1D1E1F1
+A0A1A2A3A4A5
+B0B1B2B3B4B5
+D3F7D3F7D3F7
+AABBCCDDEEFF
+4D3A99C351DD
+1A982C7E459A
+```
+
+Se pueden poner **2 claves independientes** por cada bloque, y asignar permisos para cada clave, pudiendo hacer que la clave A sea sólo para lectura, y la clave B para escritura.
