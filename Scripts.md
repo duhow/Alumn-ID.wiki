@@ -30,6 +30,9 @@ El script **scripts/cursos-populate.php** cargará el XML de SAGA, y hará las s
   - Si no hay cursos disponibles creados, salta al siguiente grupo.
   - Se crea el grupo clase en cada curso / módulo.
   - Se matriculan a los alumnos en cada curso, en su respectivo grupo.
+  - Se matriculan a los profesores en sus cursos.
+
+Tener en cuenta que el SAGA tiene **módulos y créditos**, y los profesores y alumnos están matriculados por **créditos** - Unidades Formativas.
 
 # Limpieza
 Si ha ocurrido algún error a la hora de crear los cursos, o por temas de mantenimiento, el script **scripts/cleanup.php** borrará **todos los cursos y categorías** que existan.
