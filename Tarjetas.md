@@ -48,6 +48,11 @@ También existen otros tipos de tarjetas **Mifare**, como la **Classic 4k**, **U
 ### NTAG
 Este formato es el más extendido para etiquetas de información, URLs, posters y demás. Es compatible con la gran mayoría de lectores y dispositivos.
 Incluyen un identificador único de 7 bytes.
+Los principales a destacar son los **NTAG 213**, con 144 bytes de memoria, y los **NTAG 216**, con 888 bytes de memoria disponibles.
+
+A diferencia de la serie 20X, los 21X incluyen la posibilidad de proteger el contenido con una **contraseña para escritura**, de forma que para poder hacer cambios en la tarjeta, es necesario conocer la contraseña.
+También incluyen un **contador** por cada vez que se lee el contenido de la tarjeta, que irá incrementando.
+Y por último, la función de **UID Ascii Mirroring**, en la que se copia el UID de la tarjeta / pegatina en el mensaje, por ejemplo para generar una URL automáticamente incluyendo el propio UID de la tarjeta.
 
 ## Comparación de tipos
 
