@@ -2,6 +2,7 @@
 En la carpeta de **scripts** están todos los scripts principales que generan y modifican el contenido.
 
 Antes de ejecutar un script, editar el archivo **config.php** con todos los datos necesarios.
+El nombre del XML que cargará por defecto es **dades-saga.xml**.
 
 # Estructura LDAP
 A través del documento XML del SAGA, podemos generar la estructura de usuarios y grupos LDAP de forma automática.
