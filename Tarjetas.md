@@ -19,6 +19,7 @@ Los más comunes suelen ser **Mifare y NTAG**.
 
 ### Mifare
 Las tarjetas Mifare tienen a su vez distintos tipos, pero en general todas ellas destacan por la seguridad que ofrecen.
+Incluyen un **identificador único **entre 4 y 7 bytes (8-14 dígitos hex).
 Las comunes son las **Mifare Classic 1k**, que ofrecen un 1KB de datos (716 bytes), divididos en:
 
 - 16 sectores
@@ -41,3 +42,17 @@ AABBCCDDEEFF
 ```
 
 Se pueden poner **2 claves independientes** por cada bloque, y asignar permisos para cada clave, pudiendo hacer que la clave A sea sólo para lectura, y la clave B para escritura.
+
+También existen otros tipos de tarjetas **Mifare**, como la **Classic 4k**, **Ultralight** (64 bytes) o las **DESFire**, que incluyen la posibilidad de cifrar los mensajes con AES, para dificultar el espionaje o clonación.
+
+### NTAG
+Este formato es el más extendido para etiquetas de información, URLs, posters y demás. Es compatible con la gran mayoría de lectores y dispositivos.
+Incluyen un identificador único de 7 bytes.
+
+## Comparación de tipos
+
+| Tipo | Precio | Cantidad | Precio/Unidad |
+|------|--------|----------|---------------|
+| [Mifare Classic 1k](https://www.aliexpress.com/item/link/32812284369.html) | 23.43€ | 100 | 0.23€ |
+| [NTAG 216](https://www.aliexpress.com/item/link/32802367004.html) | 16.92€ | 50 | 0.34€ |
+| [NTAG 213](https://www.aliexpress.com/item/link/32795968031.html) | 6.70€ | 50 | 0.14€ |
