@@ -82,5 +82,11 @@ Dando por hecho que las tarjetas bancarias por NFC serán imposibles de clonar, 
 | [Mifare Classic 1k](https://www.aliexpress.com/item/link/32812284369.html) | 23.43€ | 100 | 0.23€ |
 | [NTAG 216](https://www.aliexpress.com/item/link/32802367004.html) | 16.92€ | 50 | 0.34€ |
 | [NTAG 213](https://www.aliexpress.com/item/link/32795968031.html) | 6.70€ | 50 | 0.14€ |
-| DNI 3.0 | 10.60€ (personal) | 1 | 10.60€ (personal) |
+| [DNI 3.0](https://www.dnielectronico.es/PortalDNIe/) | 10.60€ (personal) | 1 | 10.60€ (personal) |
 | Tarjeta bancaria | ---€ (personal) | 1 | ---€ (personal) |
+
+
+## Selección final
+Con motivos de costes de material, tiempo de investigación y desarrollo, se ha optado por hacer desarrollar inicialmente el soporte a **tarjetas bancarias**, para que los alumnos no necesiten tener otra tarjeta. En un futuro y con ayuda de la documentación correspondiente, el sistema se podría ampliar al uso del **DNI 3.0**.
+
+El segundo soporte candidato sería la **Mifare Classic 1k**, por su bajo coste de fabricación, y por el hecho de incluir claves de seguridad para limitar el acceso al contenido.
