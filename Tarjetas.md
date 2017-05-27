@@ -62,11 +62,18 @@ La tarjeta es única, personal e intransferible, además de que cada persona ya 
 Por otra parte, hay varios _inconvenientes_ para poder utilizarla en el proyecto:
 
 - No todas las personas disponen de este modelo 3.0, además de que tampoco se ha obligado a renovarse el documento, por lo que pueden pasar unos años hasta que todo el mundo lo tenga ya.
+- El identificador único de la tarjeta **cambia** cada vez que se establece una comunicación, de forma que es imposible validar de forma única la tarjeta.
 - El acceso a la información está **limitado**, y se requiere una de las dos claves impresas físicamente:
   - El número CAN, de 6 dígitos.
   - La zona MRZ, impresa en la parte trasera del documento.
 - Estas claves deberían obtenerse a través de otros medios, OCR o escrito a través de un teclado, cosa que ralentiza el acceso al contenido.
 - Existe muy poca documentación que explique los métodos de acceso y validación a través de NFC / APDU.
+
+### Tarjetas bancarias / Contactless
+Finalmente, las nuevas tarjetas bancarias también incluyen la tecnología NFC - Contactless, para poder realizar pagos.
+Estas tarjetas incluyen un identificador que es único, además de que se puede acceder fácilmente al contenido de la tarjeta, que incluye el número, titular y demás.
+
+Dando por hecho que las tarjetas bancarias por NFC serán imposibles de clonar, estas tarjetas servirían para tener un identificador único, además de que es un medio del cual mucha gente ya dispone, por lo que no habría gastos de expedición de tarjetas nuevas.
 
 ## Comparación de tipos
 
@@ -75,3 +82,5 @@ Por otra parte, hay varios _inconvenientes_ para poder utilizarla en el proyecto
 | [Mifare Classic 1k](https://www.aliexpress.com/item/link/32812284369.html) | 23.43€ | 100 | 0.23€ |
 | [NTAG 216](https://www.aliexpress.com/item/link/32802367004.html) | 16.92€ | 50 | 0.34€ |
 | [NTAG 213](https://www.aliexpress.com/item/link/32795968031.html) | 6.70€ | 50 | 0.14€ |
+| DNI 3.0 | 10.60€ (personal) | 1 | 10.60€ (personal) |
+| Tarjeta bancaria | ---€ (personal) | 1 | ---€ (personal) |
