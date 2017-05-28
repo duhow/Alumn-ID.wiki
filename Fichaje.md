@@ -16,3 +16,8 @@ Si la búsqueda LDAP devuelve un resultado, entonces se carga la información de
 - **Dia y hora** a la que se ha realizado el fichaje.
 - **Dirección IP** desde la que se ha realizado el fichaje.
 - **Hash** utilizado, en caso de que tuviese múltiples tarjetas o dispositivos de reconocimiento.
+
+Finalmente, se devuelve un JSON indicando:
+- **Estado** de la petición.
+- **Tiempo** utilizado para realizar la petición.
+- **Nombre completo** - cn - del objeto encontrado.
