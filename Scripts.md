@@ -9,6 +9,13 @@ El nombre del XML que cargará por defecto es **dades-saga.xml**.
 A través del documento XML del SAGA, podemos generar la estructura de usuarios y grupos LDAP de forma automática.
 El script está ubicado en **scripts/saga.php**.
 
+Tener en cuenta también que el XML tiene más campos de los que hay por defecto en la estructura **inetOrgPerson**. Por esta razón, se ha creado otra estructura llamada **persona**, que incluye los siguientes campos:
+- **DNI**, obligatorio.
+- **Birthdate**, fecha de nacimiento.
+- **Gender**, género de la persona.
+
+En el momento de generar el archivo `.ldif`, se incluirá esta información si está disponible, y se cargará el _objectClass_ correspondiente.
+
 ```bash
 php saga.php > datos.ldif
 ```
